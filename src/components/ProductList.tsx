@@ -39,7 +39,7 @@ export default function ProductList({ activeCategory, loading, error, filteredPr
                             <div className="relative h-64 overflow-hidden bg-gray-200">
                                 <img
                                     src={product.image
-                                        ? `http://localhost:3000/api/products/image/${product._id}`
+                                        ? `http://localhost:3000/api/products/image/${product._id}?v=${product.updatedAt}`
                                         : "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&q=80&w=400"}
                                     alt={product.name}
                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

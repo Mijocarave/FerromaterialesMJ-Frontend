@@ -41,7 +41,7 @@ export default function CartDrawer({
                         cart.map(item => (
                             <div key={item._id} className="flex items-center space-x-4 pt-4 border-t border-gray-100 first:border-0 first:pt-0 text-black">
                                 <img
-                                    src={item.image ? `http://localhost:3000/api/products/image/${item._id}` : "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&q=80&w=400"}
+                                    src={item.image ? `http://localhost:3000/api/products/image/${item._id}?v=${item.updatedAt}` : "https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&q=80&w=400"}
                                     className="w-16 h-16 object-cover rounded-xl"
                                     alt=""
                                     onError={(e) => {
