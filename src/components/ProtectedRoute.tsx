@@ -11,7 +11,7 @@ interface ProtectedRouteProps {
 export default function ProtectedRoute({ children }: ProtectedRouteProps) {
     const { user, token } = useAuth();
 
-    if (!token || !user || user.role !== 'admin') {
+    if (!token || !user || (user.role !== 'admin' && user.role !== 'superadmin')) {
         return <Navigate to="/admin/login" replace />;
     }
 

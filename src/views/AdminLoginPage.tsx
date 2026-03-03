@@ -17,7 +17,7 @@ export default function AdminLoginPage() {
     const [loading, setLoading] = useState(false);
 
     // Si ya está logueado como admin, redirigir
-    if (token && user && user.role === 'admin') {
+    if (token && user && (user.role === 'admin' || user.role === 'superadmin')) {
         navigate('/admin', { replace: true });
         return null;
     }
@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
                 throw new Error(data.message || 'Error en la autenticación');
             }
 
-            if (data.user.role !== 'admin') {
+            if (data.user.role !== 'admin' && data.user.role !== 'superadmin') {
                 throw new Error('Acceso denegado. Esta área es exclusiva para administradores.');
             }
 

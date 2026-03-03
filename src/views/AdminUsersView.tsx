@@ -3,7 +3,7 @@
 // Ruta: /admin/users
 
 import React, { useState, useEffect } from 'react';
-import { Pencil, Trash2, Plus, ArrowLeft, Users, X, Shield, ShoppingCart, LogOut } from 'lucide-react';
+import { Pencil, Trash2, Plus, ArrowLeft, Users, X, Shield, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -49,7 +49,8 @@ export default function AdminUsersView() {
             });
             if (!res.ok) throw new Error('Error al obtener usuarios');
             const data = await res.json();
-            setUsers(data);
+            // Solo mostrar administradores, no clientes
+            setUsers(data.filter((u: UserData) => u.role === 'admin' || u.role === 'superadmin'));
             setLoading(false);
         } catch (err: any) {
             setError(err.message);
@@ -144,18 +145,18 @@ export default function AdminUsersView() {
     };
 
     const getRoleBadge = (role: string) => {
-        if (role === 'admin') {
+        if (role === 'superadmin') {
             return (
-                <span className="inline-flex items-center space-x-1 bg-orange-100 text-orange-800 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
+                <span className="inline-flex items-center space-x-1 bg-yellow-100 text-yellow-800 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
                     <Shield className="w-3 h-3" />
-                    <span>Admin</span>
+                    <span>Super Admin</span>
                 </span>
             );
         }
         return (
-            <span className="inline-flex items-center space-x-1 bg-blue-100 text-blue-800 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
-                <ShoppingCart className="w-3 h-3" />
-                <span>Comprador</span>
+            <span className="inline-flex items-center space-x-1 bg-orange-100 text-orange-800 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
+                <Shield className="w-3 h-3" />
+                <span>Admin</span>
             </span>
         );
     };
@@ -209,10 +210,10 @@ export default function AdminUsersView() {
                     <div className="p-6 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
                         <div className="flex items-center space-x-3">
                             <Users className="w-6 h-6 text-orange-500" />
-                            <h2 className="text-xl font-black uppercase italic">Usuarios Registrados</h2>
+                            <h2 className="text-xl font-black uppercase italic">Administradores Registrados</h2>
                         </div>
                         <span className="bg-black text-white text-xs font-bold px-3 py-1 rounded-full">
-                            {users.length} Usuarios
+                            {users.length} Administradores
                         </span>
                     </div>
 
@@ -358,7 +359,6 @@ export default function AdminUsersView() {
                                         className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none font-medium"
                                     >
                                         <option value="admin">Administrador</option>
-                                        <option value="comprador">Comprador</option>
                                     </select>
                                 </div>
                             </div>
