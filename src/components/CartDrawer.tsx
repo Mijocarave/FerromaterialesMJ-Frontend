@@ -12,6 +12,7 @@ interface CartDrawerProps {
     updateQuantity: (id: string, delta: number) => void;
     removeFromCart: (id: string) => void;
     cartTotal: number;
+    onCheckout: () => void;
 }
 
 export default function CartDrawer({
@@ -20,7 +21,8 @@ export default function CartDrawer({
     cart,
     updateQuantity,
     removeFromCart,
-    cartTotal
+    cartTotal,
+    onCheckout
 }: CartDrawerProps) {
     if (!isCartOpen) return null;
 
@@ -73,7 +75,10 @@ export default function CartDrawer({
                             <span className="font-black uppercase italic">Total</span>
                             <span className="text-3xl font-black">${cartTotal.toFixed(2)}</span>
                         </div>
-                        <button className="w-full bg-black text-white font-black py-4 rounded-2xl uppercase italic tracking-widest hover:bg-red-600 transition-colors">
+                        <button
+                            onClick={onCheckout}
+                            className="w-full bg-black text-white font-black py-4 rounded-2xl uppercase italic tracking-widest hover:bg-red-600 transition-colors"
+                        >
                             Pagar Ahora
                         </button>
                     </div>

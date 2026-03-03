@@ -8,6 +8,7 @@ import App from './App.tsx' // importa la app principal
 import AdminView from './views/AdminView.tsx' // importa la vista de administrador de Ferromateriales MJ
 import AdminLoginPage from './views/AdminLoginPage.tsx' // login exclusivo para administradores
 import AdminUsersView from './views/AdminUsersView.tsx' // gestión de usuarios admin
+import AdminSalesView from './views/AdminSalesView.tsx' // registro de ventas
 import ProtectedRoute from './components/ProtectedRoute.tsx' // protección de rutas admin
 import { AuthProvider } from './context/AuthContext'
 
@@ -20,6 +21,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/admin/login" element={<AdminLoginPage />} />
           <Route path="/admin" element={<ProtectedRoute><AdminView /></ProtectedRoute>} />
           <Route path="/admin/users" element={<ProtectedRoute><AdminUsersView /></ProtectedRoute>} />
+          <Route path="/admin/sales" element={<ProtectedRoute><AdminSalesView /></ProtectedRoute>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

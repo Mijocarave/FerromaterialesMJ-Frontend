@@ -4,7 +4,7 @@
 // se conecta con el backend para obtener y guardar los productos
 
 import React, { useState, useEffect } from 'react';
-import { Pencil, Trash2, Plus, ArrowLeft, Image as ImageIcon, X, Users, LogOut } from 'lucide-react';
+import { Pencil, Trash2, Plus, ArrowLeft, Image as ImageIcon, X, Users, LogOut, ReceiptText } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -186,6 +186,14 @@ export default function AdminView() {
                                     <span className="hidden sm:inline">Usuarios</span>
                                 </button>
                             )}
+                            <button
+                                onClick={() => navigate('/admin/sales')}
+                                className="flex items-center space-x-2 bg-zinc-800 text-white px-4 py-2 rounded-xl font-bold hover:bg-zinc-700 transition-colors"
+                                title="Ver Ventas"
+                            >
+                                <ReceiptText className="w-5 h-5" />
+                                <span className="hidden sm:inline">Ventas</span>
+                            </button>
                             <button
                                 onClick={() => handleOpenModal()}
                                 className="flex items-center space-x-2 bg-orange-500 text-black px-4 py-2 rounded-xl font-bold hover:bg-orange-600 transition-colors"
