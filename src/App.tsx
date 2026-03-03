@@ -7,6 +7,8 @@ import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import LoginModal from './components/LoginModal';
 
+// App es el componente principal de la aplicacion y controla todo lo de la pagina principal
+// productos, carrito, categoria, busqueda y concecta con el backend 
 export default function App() {
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);

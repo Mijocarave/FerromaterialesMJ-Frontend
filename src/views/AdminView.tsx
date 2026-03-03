@@ -1,3 +1,8 @@
+// AdminView es la vista de administrador de Ferromateriales MJ
+// permite gestionar los productos de la tienda
+// agregar, editar, eliminar y ver los productos
+// se conecta con el backend para obtener y guardar los productos
+
 import React, { useState, useEffect } from 'react';
 import { Pencil, Trash2, Plus, ArrowLeft, Image as ImageIcon, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';

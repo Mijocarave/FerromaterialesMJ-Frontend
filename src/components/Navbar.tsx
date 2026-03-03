@@ -1,3 +1,5 @@
+// Este es el componente de barra de navegación que se muestra en la parte superior de todas las páginas del sitio.
+// Contiene el logo de Ferromateriales, la barra de búsqueda, el icono de login y el icono del carrito de compras.
 import React from 'react';
 import { ShoppingCart, User, Search, Hammer } from 'lucide-react';
 

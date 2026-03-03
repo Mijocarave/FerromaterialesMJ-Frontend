@@ -1,3 +1,5 @@
+// Este es el componente de pie de página que se muestra en la parte inferior de todas las páginas del sitio.
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 

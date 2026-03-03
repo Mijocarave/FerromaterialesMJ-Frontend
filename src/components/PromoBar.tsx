@@ -1,3 +1,6 @@
+// Este es el componente de barra promocional que se muestra en la parte superior de la página, debajo de la barra de navegación.
+// Muestra un mensaje de promoción o descuento especial. Franja roja con texto en blanco.
+
 import React from 'react';
 
 export default function PromoBar() {

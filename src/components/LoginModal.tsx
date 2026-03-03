@@ -1,3 +1,5 @@
+// Este es el modal de login que se muestra al hacer click en el icono de usuario en la barra de navegación.
+
 import React from 'react';
 import { User } from 'lucide-react';
 

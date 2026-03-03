@@ -1,3 +1,6 @@
+// Muestra un selector de categorías en la parte superior de la página,
+// con botones para cada categoría de productos. Franja amarilla con texto en negro
+
 import React from 'react';
 import { Hammer, HardHat, Zap, Droplets } from 'lucide-react';
 

@@ -1,3 +1,9 @@
+// Este es el componente que muestra la lista de productos en la página principal.
+// Muestra un título con la categoría seleccionada, y debajo una rejilla de productos filtrados por esa categoría y por el término de búsqueda. 
+// Cada producto se muestra en una tarjeta con su imagen, nombre, precio y un botón para agregar al carrito. 
+// Si no hay productos que mostrar, se muestra un mensaje indicando que no se encontraron productos. 
+// Si está cargando, se muestra un mensaje de carga. Si hay un error, se muestra el mensaje de error.
+
 import React from 'react';
 import { Plus } from 'lucide-react';
 

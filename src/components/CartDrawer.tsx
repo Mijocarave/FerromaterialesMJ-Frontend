@@ -1,3 +1,7 @@
+// Este es el carrito de comprar lateral que se muestra al hacer click en el icono del carrito en la barra de navegación.
+// Muestra los productos agregados al carrito, permite modificar las cantidades y muestra el total a pagar. 
+// Se cierra al hacer click fuera del panel o en la X de cerrar 
+
 import React from 'react';
 import { X, ShoppingCart, Minus, Plus } from 'lucide-react';
 
