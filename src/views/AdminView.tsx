@@ -4,10 +4,12 @@
 // se conecta con el backend para obtener y guardar los productos
 
 import React, { useState, useEffect } from 'react';
-import { Pencil, Trash2, Plus, ArrowLeft, Image as ImageIcon, X } from 'lucide-react';
+import { Pencil, Trash2, Plus, ArrowLeft, Image as ImageIcon, X, Users, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 export default function AdminView() {
+    const { token, logout } = useAuth();
     const [products, setProducts] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -52,6 +54,9 @@ export default function AdminView() {
         try {
             const res = await fetch(`http://localhost:3000/api/products/${id}`, {
                 method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
             });
             if (!res.ok) throw new Error('Error al eliminar');
             fetchProducts();
@@ -106,7 +111,8 @@ export default function AdminView() {
             const res = await fetch(url, {
                 method,
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(productData),
             });
@@ -125,6 +131,9 @@ export default function AdminView() {
 
                 const imgRes = await fetch(`http://localhost:3000/api/products/upload-image/${productId}`, {
                     method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
                     body: imageFormData
                 });
 
@@ -136,6 +145,11 @@ export default function AdminView() {
         } catch (err: any) {
             alert(err.message);
         }
+    };
+
+    const handleLogout = () => {
+        logout();
+        navigate('/admin/login');
     };
 
     return (
@@ -161,13 +175,30 @@ export default function AdminView() {
                             </div>
                         </div>
 
-                        <button
-                            onClick={() => handleOpenModal()}
-                            className="flex items-center space-x-2 bg-orange-500 text-black px-4 py-2 rounded-xl font-bold hover:bg-orange-600 transition-colors"
-                        >
-                            <Plus className="w-5 h-5" />
-                            <span className="hidden sm:inline">Nuevo Producto</span>
-                        </button>
+                        <div className="flex items-center space-x-3">
+                            <button
+                                onClick={() => navigate('/admin/users')}
+                                className="flex items-center space-x-2 bg-zinc-800 text-white px-4 py-2 rounded-xl font-bold hover:bg-zinc-700 transition-colors"
+                                title="Gestionar Usuarios"
+                            >
+                                <Users className="w-5 h-5" />
+                                <span className="hidden sm:inline">Usuarios</span>
+                            </button>
+                            <button
+                                onClick={() => handleOpenModal()}
+                                className="flex items-center space-x-2 bg-orange-500 text-black px-4 py-2 rounded-xl font-bold hover:bg-orange-600 transition-colors"
+                            >
+                                <Plus className="w-5 h-5" />
+                                <span className="hidden sm:inline">Nuevo Producto</span>
+                            </button>
+                            <button
+                                onClick={handleLogout}
+                                className="p-2 hover:bg-zinc-800 rounded-full transition-colors text-gray-400 hover:text-red-400"
+                                title="Cerrar sesión"
+                            >
+                                <LogOut className="w-5 h-5" />
+                            </button>
+                        </div>
                     </div>
                 </div>
             </nav>
