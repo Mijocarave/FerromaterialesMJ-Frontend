@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import PromoBar from './components/PromoBar';
 import Navbar from './components/Navbar';
 import CategorySelector from './components/CategorySelector';
@@ -7,7 +7,9 @@ import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import LoginModal from './components/LoginModal';
 import { useAuth } from './context/AuthContext';
+import { useToast } from './context/ToastContext';
 import PaymentModal from './components/PaymentModal';
+import { API_URL } from './config';
 
 // App es el componente principal de la aplicacion y controla todo lo de la pagina principal
 // productos, carrito, categoria, busqueda y concecta con el backend 
@@ -23,22 +25,44 @@ export default function App() {
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const { token, user } = useAuth();
+  // Paginación
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalProducts, setTotalProducts] = useState(0);
+  const PRODUCTS_PER_PAGE = 12;
 
-  useEffect(() => {
-    fetch('http://localhost:3000/api/products')
+  const { token, user } = useAuth();
+  const { showToast } = useToast();
+
+  const fetchProducts = (page = 1) => {
+    setLoading(true);
+    fetch(`${API_URL}/api/products?page=${page}&limit=${PRODUCTS_PER_PAGE}`)
       .then(res => {
         if (!res.ok) throw new Error('Error al obtener productos');
         return res.json();
       })
       .then(data => {
-        setProducts(data);
+        // Soporte para respuesta paginada y no-paginada
+        if (data.products) {
+          setProducts(data.products);
+          setTotalPages(data.totalPages || 1);
+          setTotalProducts(data.totalProducts || data.products.length);
+          setCurrentPage(data.currentPage || page);
+        } else {
+          setProducts(data);
+          setTotalPages(1);
+          setTotalProducts(data.length);
+        }
         setLoading(false);
       })
       .catch(err => {
         setError(err.message);
         setLoading(false);
       });
+  };
+
+  useEffect(() => {
+    fetchProducts(1);
   }, []);
 
   const filteredProducts = useMemo(() => {
@@ -50,6 +74,15 @@ export default function App() {
   }, [activeCategory, searchQuery, products]);
 
   const addToCart = (product: any) => {
+    // Validación de stock en tiempo real
+    const existingInCart = cart.find(item => item._id === product._id);
+    const currentQtyInCart = existingInCart ? existingInCart.quantity : 0;
+
+    if (currentQtyInCart >= product.stock) {
+      showToast(`No hay más stock disponible de "${product.name}" (${product.stock} un.)`, 'warning');
+      return;
+    }
+
     setCart(prev => {
       const existing = prev.find(item => item._id === product._id);
       if (existing) {
@@ -67,6 +100,11 @@ export default function App() {
     setCart(prev => prev.map(item => {
       if (item._id === id) {
         const newQty = Math.max(1, item.quantity + delta);
+        // Validación de stock al actualizar cantidad
+        if (newQty > item.stock) {
+          showToast(`Stock máximo de "${item.name}": ${item.stock} un.`, 'warning');
+          return item;
+        }
         return { ...item, quantity: newQty };
       }
       return item;
@@ -78,13 +116,13 @@ export default function App() {
 
   const handleCheckoutClick = () => {
     if (cart.length === 0) {
-      alert('Tu carrito está vacío.');
+      showToast('Tu carrito está vacío.', 'warning');
       return;
     }
 
     if (!token || !user) {
       setIsLoginModalOpen(true);
-      alert('Debes iniciar sesión como cliente para realizar una compra.');
+      showToast('Debes iniciar sesión como cliente para realizar una compra.', 'info');
       return;
     }
 
@@ -113,7 +151,7 @@ export default function App() {
         quantity: item.quantity,
       }));
 
-      const res = await fetch('http://localhost:3000/api/sales', {
+      const res = await fetch(`${API_URL}/api/sales`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -136,28 +174,22 @@ export default function App() {
         throw new Error(data.message || 'No se pudo procesar la compra.');
       }
 
-      alert('Compra realizada con éxito. Código de pago: ' + (data.paymentReference || 'N/A'));
+      showToast(`¡Compra realizada con éxito! Ref: ${data.paymentReference || 'N/A'}`, 'success');
       setCart([]);
       setIsCartOpen(false);
       setIsPaymentModalOpen(false);
       // Refrescar productos para ver stock actualizado
-      setLoading(true);
-      fetch('http://localhost:3000/api/products')
-        .then(res => {
-          if (!res.ok) throw new Error('Error al obtener productos');
-          return res.json();
-        })
-        .then(data => {
-          setProducts(data);
-          setLoading(false);
-        })
-        .catch(err => {
-          setError(err.message);
-          setLoading(false);
-        });
+      fetchProducts(currentPage);
     } catch (err: any) {
-      alert(err.message || 'Ocurrió un error al procesar la compra.');
+      showToast(err.message || 'Ocurrió un error al procesar la compra.', 'error');
       throw err;
+    }
+  };
+
+  const handlePageChange = (page: number) => {
+    if (page >= 1 && page <= totalPages) {
+      fetchProducts(page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -184,6 +216,10 @@ export default function App() {
         error={error}
         filteredProducts={filteredProducts}
         addToCart={addToCart}
+        currentPage={currentPage}
+        totalPages={totalPages}
+        totalProducts={totalProducts}
+        onPageChange={handlePageChange}
       />
 
       <Footer />

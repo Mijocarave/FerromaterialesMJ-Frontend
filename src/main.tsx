@@ -11,20 +11,23 @@ import AdminUsersView from './views/AdminUsersView.tsx' // gestión de usuarios 
 import AdminSalesView from './views/AdminSalesView.tsx' // registro de ventas
 import ProtectedRoute from './components/ProtectedRoute.tsx' // protección de rutas admin
 import { AuthProvider } from './context/AuthContext'
+import { ToastProvider } from './context/ToastContext'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<App />} />
-          <Route path="/admin/login" element={<AdminLoginPage />} />
-          <Route path="/admin" element={<ProtectedRoute><AdminView /></ProtectedRoute>} />
-          <Route path="/admin/users" element={<ProtectedRoute><AdminUsersView /></ProtectedRoute>} />
-          <Route path="/admin/sales" element={<ProtectedRoute><AdminSalesView /></ProtectedRoute>} />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+    <ToastProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<App />} />
+            <Route path="/admin/login" element={<AdminLoginPage />} />
+            <Route path="/admin" element={<ProtectedRoute><AdminView /></ProtectedRoute>} />
+            <Route path="/admin/users" element={<ProtectedRoute><AdminUsersView /></ProtectedRoute>} />
+            <Route path="/admin/sales" element={<ProtectedRoute><AdminSalesView /></ProtectedRoute>} />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ToastProvider>
   </StrictMode>,
 )
 
