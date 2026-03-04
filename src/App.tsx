@@ -9,6 +9,7 @@ import LoginModal from './components/LoginModal';
 import { useAuth } from './context/AuthContext';
 import { useToast } from './context/ToastContext';
 import PaymentModal from './components/PaymentModal';
+import PaymentSuccessModal from './components/PaymentSuccessModal';
 import { API_URL } from './config';
 
 // App es el componente principal de la aplicacion y controla todo lo de la pagina principal
@@ -23,6 +24,9 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
+  const [lastPaymentRef, setLastPaymentRef] = useState('');
+  const [lastPaymentTotal, setLastPaymentTotal] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
 
   // Paginación
@@ -159,7 +163,7 @@ export default function App() {
         },
         body: JSON.stringify({
           items,
-          paymentMethod: 'fake_gateway',
+          paymentMethod: 'card_payment',
           cardNumber: cardData.cardNumber,
           cardHolder: cardData.cardHolder,
           expMonth: cardData.expMonth,
@@ -174,10 +178,12 @@ export default function App() {
         throw new Error(data.message || 'No se pudo procesar la compra.');
       }
 
-      showToast(`¡Compra realizada con éxito! Ref: ${data.paymentReference || 'N/A'}`, 'success');
+      setLastPaymentRef(data.paymentReference || 'N/A');
+      setLastPaymentTotal(cartTotal);
       setCart([]);
       setIsCartOpen(false);
       setIsPaymentModalOpen(false);
+      setIsSuccessModalOpen(true);
       // Refrescar productos para ver stock actualizado
       fetchProducts(currentPage);
     } catch (err: any) {
@@ -244,6 +250,13 @@ export default function App() {
         total={cartTotal}
         onClose={() => setIsPaymentModalOpen(false)}
         onPay={handlePayment}
+      />
+
+      <PaymentSuccessModal
+        isOpen={isSuccessModalOpen}
+        onClose={() => setIsSuccessModalOpen(false)}
+        paymentReference={lastPaymentRef}
+        total={lastPaymentTotal}
       />
     </div>
   );
