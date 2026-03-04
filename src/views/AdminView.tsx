@@ -271,7 +271,7 @@ export default function AdminView() {
                                                     {product.category || 'General'}
                                                 </span>
                                             </td>
-                                            <td className="p-4 font-black">${Number(product.price).toFixed(2)}</td>
+                                            <td className="p-4 font-black">${Number(product.price).toFixed(0)}</td>
                                             <td className="p-4">
                                                 <span className={`font-bold ${product.stock < 10 ? 'text-red-500' : 'text-green-600'}`}>
                                                     {product.stock} un.

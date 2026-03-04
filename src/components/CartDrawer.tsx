@@ -56,7 +56,7 @@ export default function CartDrawer({
                                 />
                                 <div className="flex-1">
                                     <h5 className="font-bold text-sm leading-tight">{item.name}</h5>
-                                    <p className="text-orange-600 font-black text-lg">${(item.price * item.quantity).toFixed(2)}</p>
+                                    <p className="text-orange-600 font-black text-lg">${(item.price * item.quantity).toFixed(0)}</p>
                                     <div className="flex items-center space-x-3 mt-1">
                                         <button onClick={() => updateQuantity(item._id, -1)} className="w-6 h-6 border border-gray-200 rounded-full flex items-center justify-center hover:bg-gray-100"><Minus className="w-3 h-3 text-black" /></button>
                                         <span className="text-sm font-bold">{item.quantity}</span>
@@ -73,7 +73,7 @@ export default function CartDrawer({
                     <div className="p-6 bg-yellow-400">
                         <div className="flex justify-between items-center mb-4 text-black">
                             <span className="font-black uppercase italic">Total</span>
-                            <span className="text-3xl font-black">${cartTotal.toFixed(2)}</span>
+                            <span className="text-3xl font-black">${cartTotal.toFixed(0)}</span>
                         </div>
                         <button
                             onClick={onCheckout}

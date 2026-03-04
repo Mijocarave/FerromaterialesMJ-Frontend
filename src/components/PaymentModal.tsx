@@ -153,7 +153,7 @@ export default function PaymentModal({ isOpen, total, onClose, onPay }: PaymentM
                     <div className="pt-2 border-t border-gray-100 mt-2">
                         <div className="flex justify-between items-center mb-3">
                             <span className="text-xs font-bold uppercase text-gray-600">Total</span>
-                            <span className="text-2xl font-black">${total.toFixed(2)}</span>
+                            <span className="text-2xl font-black">${total.toFixed(0)}</span>
                         </div>
                         <button
                             type="submit"

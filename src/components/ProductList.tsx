@@ -64,7 +64,7 @@ export default function ProductList({ activeCategory, loading, error, filteredPr
                                 <span className="text-orange-600 text-[10px] font-black uppercase tracking-widest mb-1">{product.category || 'General'}</span>
                                 <h4 className="font-bold text-xl mb-3 group-hover:text-red-600 transition-colors">{product.name}</h4>
                                 <div className="mt-auto flex items-center justify-between">
-                                    <span className="text-2xl font-black text-black">${Number(product.price).toFixed(2)}</span>
+                                    <span className="text-2xl font-black text-black">${Number(product.price).toFixed(0)}</span>
                                     <button
                                         onClick={(e) => {
                                             e.stopPropagation();

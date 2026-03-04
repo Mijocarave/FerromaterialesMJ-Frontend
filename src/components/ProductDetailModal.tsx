@@ -97,7 +97,7 @@ export default function ProductDetailModal({ product, onClose, addToCart }: Prod
 
                     {/* Precio */}
                     <div className="mb-6">
-                        <span className="text-4xl font-black text-black">${Number(product.price).toFixed(2)}</span>
+                        <span className="text-4xl font-black text-black">${Number(product.price).toFixed(0)}</span>
                         <span className="text-sm text-gray-400 ml-2">MXN</span>
                     </div>
 
@@ -141,8 +141,8 @@ export default function ProductDetailModal({ product, onClose, addToCart }: Prod
                             <button
                                 onClick={handleAddToCart}
                                 className={`w-full flex items-center justify-center space-x-3 py-4 rounded-2xl font-black uppercase tracking-wider text-sm transition-all active:scale-95 ${added
-                                        ? 'bg-green-500 text-white'
-                                        : 'bg-black text-white hover:bg-orange-500 hover:text-black'
+                                    ? 'bg-green-500 text-white'
+                                    : 'bg-black text-white hover:bg-orange-500 hover:text-black'
                                     }`}
                             >
                                 <ShoppingCart className="w-5 h-5" />

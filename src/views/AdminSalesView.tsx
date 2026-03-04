@@ -201,14 +201,14 @@ export default function AdminSalesView() {
                                                                 {item.name} <span className="text-gray-500">x{item.quantity}</span>
                                                             </span>
                                                             <span className="font-bold">
-                                                                ${item.subtotal.toFixed(2)}
+                                                                ${item.subtotal.toFixed(0)}
                                                             </span>
                                                         </li>
                                                     ))}
                                                 </ul>
                                             </td>
                                             <td className="p-4 font-black text-sm text-black">
-                                                ${sale.totalAmount.toFixed(2)}
+                                                ${sale.totalAmount.toFixed(0)}
                                             </td>
                                             <td className="p-4">
                                                 {getStatusBadge(sale.paymentStatus)}
