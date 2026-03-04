@@ -1,11 +1,11 @@
 // Este es el componente que muestra la lista de productos en la página principal.
 // Muestra un título con la categoría seleccionada, y debajo una rejilla de productos filtrados por esa categoría y por el término de búsqueda. 
 // Cada producto se muestra en una tarjeta con su imagen, nombre, precio y un botón para agregar al carrito. 
-// Si no hay productos que mostrar, se muestra un mensaje indicando que no se encontraron productos. 
-// Si está cargando, se muestra un mensaje de carga. Si hay un error, se muestra el mensaje de error.
+// Al hacer clic en la tarjeta se abre un modal con el detalle completo del producto.
 
-import React from 'react';
+import { useState } from 'react';
 import { Plus } from 'lucide-react';
+import ProductDetailModal from './ProductDetailModal';
 
 interface ProductListProps {
     activeCategory: string;
@@ -16,6 +16,8 @@ interface ProductListProps {
 }
 
 export default function ProductList({ activeCategory, loading, error, filteredProducts, addToCart }: ProductListProps) {
+    const [selectedProduct, setSelectedProduct] = useState<any>(null);
+
     return (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             {/* Título de Sección */}
@@ -41,7 +43,11 @@ export default function ProductList({ activeCategory, loading, error, filteredPr
                 /* Rejilla de Productos */
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                     {filteredProducts.map(product => (
-                        <div key={product._id} className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all border border-gray-100 flex flex-col">
+                        <div
+                            key={product._id}
+                            className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all border border-gray-100 flex flex-col cursor-pointer"
+                            onClick={() => setSelectedProduct(product)}
+                        >
                             <div className="relative h-64 overflow-hidden bg-gray-200">
                                 <img
                                     src={product.image
@@ -60,7 +66,10 @@ export default function ProductList({ activeCategory, loading, error, filteredPr
                                 <div className="mt-auto flex items-center justify-between">
                                     <span className="text-2xl font-black text-black">${Number(product.price).toFixed(2)}</span>
                                     <button
-                                        onClick={() => addToCart(product)}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            addToCart(product);
+                                        }}
                                         className="bg-black text-white p-3 rounded-2xl hover:bg-orange-500 hover:text-black transition-all active:scale-90"
                                     >
                                         <Plus className="w-6 h-6" />
@@ -70,6 +79,15 @@ export default function ProductList({ activeCategory, loading, error, filteredPr
                         </div>
                     ))}
                 </div>
+            )}
+
+            {/* Modal de Detalle de Producto */}
+            {selectedProduct && (
+                <ProductDetailModal
+                    product={selectedProduct}
+                    onClose={() => setSelectedProduct(null)}
+                    addToCart={addToCart}
+                />
             )}
         </main>
     );
